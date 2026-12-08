@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Place Is Never Quiet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#">FIELD NOTES <span> / 001</span></a>
+    <div class="top-right">
+      <span class="live-dot"></span>
+      <span id="soundStatus">SOUND SYSTEM OFF</span>
+      <button id="muteButton" class="mute-button">MUTE</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <div class="intro-meta">
+        <span>AN INTERACTIVE SOUND EXPERIMENT</span>
+        <span>01 — 04</span>
+      </div>
+
+      <div class="intro-center">
+        <p class="eyebrow">CLOSE YOUR EYES. LISTEN.</p>
+        <h1>A place is<br>never <em>quiet.</em></h1>
+        <p class="intro-copy">
+          Every place has a soundtrack. Build one from fragments
+          of everyday life and discover how sound changes a space.
+        </p>
+        <button class="enter-button" id="enterButton">
+          <span>ENTER THE SPACE</span>
+          <span>↗</span>
+        </button>
+      </div>
+
+      <div class="intro-bottom">
+        <span>AN EXPERIMENT IN SOUND & MEMORY</span>
+        <span>USE HEADPHONES FOR THE FULL EXPERIENCE</span>
+      </div>
+    </section>
+
+    <section class="experience hidden" id="experience">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / BUILD YOUR ENVIRONMENT</p>
+          <h2>What does this place <em>sound like?</em></h2>
+        </div>
+        <p class="instruction">
+          Select a sound to bring the space to life.
+          Combine them. Remove them. Listen closely.
+        </p>
+      </div>
+
+      <div class="soundscape" id="soundscape">
+        <div class="scene-glow"></div>
+        <div class="scene-circle circle-one"></div>
+        <div class="scene-circle circle-two"></div>
+        <div class="scene-circle circle-three"></div>
+
+        <div class="scene-center">
+          <div class="sound-visual" id="soundVisual">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <p id="sceneLabel">AN EMPTY SPACE</p>
+          <h3 id="layerCount">0 <span>SOUNDS ACTIVE</span></h3>
+          <p class="scene-caption" id="sceneCaption">
+            Nothing has happened here yet.
+          </p>
+        </div>
+
+        <div class="scene-coordinate coordinate-left">43° 39' N</div>
+        <div class="scene-coordinate coordinate-right">LISTEN / 001</div>
+      </div>
+
+      <div class="sound-controls">
+        <div class="control-heading">
+          <span>CHOOSE YOUR SOUND LAYERS</span>
+          <span>CLICK TO ACTIVATE / DEACTIVATE</span>
+        </div>
+
+        <div class="sound-grid">
+          <button class="sound-card" data-layer="rain">
+            <span class="card-number">01</span>
+            <span class="sound-icon">〰</span>
+            <span class="sound-name">Rain</span>
+            <span class="sound-description">A quiet afternoon</span>
+            <span class="card-status">ADD +</span>
+          </button>
+
+          <button class="sound-card" data-layer="train">
+            <span class="card-number">02</span>
+            <span class="sound-icon">↝</span>
+            <span class="sound-name">Train</span>
+            <span class="sound-description">Somewhere in transit</span>
+            <span class="card-status">ADD +</span>
+          </button>
+
+          <button class="sound-card" data-layer="steps">
+            <span class="card-number">03</span>
+            <span class="sound-icon">⌁</span>
+            <span class="sound-name">Footsteps</span>
+            <span class="sound-description">Someone passing by</span>
+            <span class="card-status">ADD +</span>
+          </button>
+
+          <button class="sound-card" data-layer="voices">
+            <span class="card-number">04</span>
+            <span class="sound-icon">◌</span>
+            <span class="sound-name">Voices</span>
+            <span class="sound-description">Life in the distance</span>
+            <span class="card-status">ADD +</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bottom-panel">
+        <div class="active-info">
+          <span class="eyebrow">YOUR SOUND COMPOSITION</span>
+          <div id="activeList">Waiting for your first sound...</div>
+        </div>
+        <div class="volume-control">
+          <label for="volume">VOLUME</label>
+          <input type="range" id="volume" min="0" max="100" value="70">
+        </div>
+      </div>
+
+      <div class="reflection">
+        <div>
+          <p class="eyebrow">02 / CHANGE YOUR PERSPECTIVE</p>
+          <h2>Now, take it <em>all away.</em></h2>
+          <p>
+            What remains when the sounds disappear?
+            Experience the same space without its soundtrack.
+          </p>
+        </div>
+        <button id="silenceButton" class="silence-button">
+          EXPERIENCE SILENCE <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="silence-screen hidden" id="silenceScreen">
+      <p class="eyebrow">03 / THE ABSENCE OF SOUND</p>
+      <div class="silence-symbol">○</div>
+      <h2>Listen to<br><em>nothing.</em></h2>
+      <p>
+        The space hasn't changed.<br>
+        Your experience of it has.
+      </p>
+      <button id="returnButton" class="enter-button">
+        RETURN TO THE SOUNDS <span>↗</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <span>FIELD NOTES / SOUND STUDY 001</span>
+    <span>EVERY PLACE HOLDS A MEMORY.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
